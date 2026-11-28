@@ -16,12 +16,12 @@
 
         - name: Fetch content of gift sources.list
           ansible.builtin.slurp:
-            src: "/etc/apt/sources.list.d/ppa_gift_stable_{{ ansible_facts['distribution_release'] }}.list"
+            src: "/etc/apt/sources.list.d/gift.sources"
           register: sources
         - name: Validate sources
           ansible.builtin.assert:
             that:
-              - "'deb https://ppa.launchpadcontent.net/gift' in sources['content'] | b64decode"
+              - "'https://ppa.launchpadcontent.net/gift' in sources['content'] | b64decode"
     - name: Fedora
       when: ansible_facts['distribution'] == 'Fedora'
       block:
