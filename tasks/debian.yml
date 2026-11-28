@@ -32,15 +32,61 @@
   when:
     - "'3ED1EAECE81894B171D7DA5B5E80511B10C598B8' not in keys.stdout"
 
+# https://launchpad.net/~gift/+archive/ubuntu/stable/+index
 - name: Adding Gift stable repository
-  ansible.builtin.apt_repository:
-    repo: 'ppa:gift/stable'
-    state: present
-    codename: "{{ ansible_facts['distribution_release'] }}"
+  ansible.builtin.deb822_repository:
+    name: gift
+    types: deb
+    uris: https://ppa.launchpadcontent.net/gift/stable/ubuntu
+    suites: '{{ ansible_facts.distribution_release }}'
+    components: main
+    architectures: amd64
+    signed_by: |-
+      -----BEGIN PGP PUBLIC KEY BLOCK-----
+      Comment: Hostname:
+      Version: Hockeypuck 2.2
+
+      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
+      BOpgzlo7iE4ec5VhCyUdh6WDdcKl+A==
+      =iidm
+      -----END PGP PUBLIC KEY BLOCK-----
   notify:
     - Update apt cache
-  register: pkg_result
-  until: pkg_result is success
 
 - name: Flush handlers
   ansible.builtin.meta: flush_handlers
