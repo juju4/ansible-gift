@@ -85,6 +85,7 @@
       BOpgzlo7iE4ec5VhCyUdh6WDdcKl+A==
       =iidm
       -----END PGP PUBLIC KEY BLOCK-----
+    install_python_debian: true
   notify:
     - Update apt cache
 
